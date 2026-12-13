@@ -82,7 +82,8 @@ def extract_image_text(uploaded_file):
     print("### extract_image_text FUNCTION CALLED ###")
 
     reader = load_ocr_reader()
-
+    print("### OCR READER LOADED SUCCESSFULLY ###")
+    
     image_bytes = uploaded_file.getvalue()
 
     processed_image = preprocess_image(image_bytes)
