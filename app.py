@@ -270,7 +270,13 @@ load_dotenv()
 @st.cache_resource
 def get_gemini_client():
 
-    api_key = os.getenv("GEMINI_API_KEY")
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY")
+    except Exception:
+        api_key = None
+
+    if not api_key:
+        api_key = os.getenv("GEMINI_API_KEY")
 
     if not api_key:
         return None
