@@ -31,7 +31,12 @@ def extract_pdf_text(uploaded_file):
 # Image OCR Function
 @st.cache_resource
 def load_ocr_reader():
-    return easyocr.Reader(['en'], gpu=False)
+    return easyocr.Reader(
+        ['en'],
+        gpu=False,
+        download_enabled=True,
+        verbose=False
+    )
 def preprocess_image(image_bytes):
     image_array = np.frombuffer(image_bytes, np.uint8)
 
